@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lista 5 - Ex Extra</title>
+</head>
+<body>
+    quantos produtos foram comprados: <input type="number" name="" id="ipt_qtdProdutos"><br>
+    quanto você gastou: <input type="number" name="" id="ipt_quantoGastou"><br>
+    qual tipo de cliente você é: <input type="checkbox" name="" id="check_tipoCliente"><br>
+    <button onclick="calcular()">Calcular</button><br>
+    <div id="out_msg"></div>
+</body>
+</html>
+
+<script>
+
+    let quantidadePontos = 0
+
+    function calcular(){
+        let quantidadeProd = Number(ipt_qtdProdutos.value);
+        let precoCheio = Number(ipt_quantoGastou.value);
+        let precoFinal = 0
+        let desconto = 0
+        let vip = check_tipoCliente.checked
+
+        console.log(vip)
+
+        if(quantidadeProd >= 10 && precoCheio >= 1000 && vip){
+            desconto = precoCheio * 0.15
+            precoFinal = precoCheio - desconto
+        }
+        if(quantidadeProd >= 10 && (precoCheio > 500 || vip )){
+            desconto = precoCheio * 0.10
+            precoFinal = precoCheio - desconto
+        }
+        if((quantidadeProd >= 6 && quantidadeProd <= 10 && precoCheio > 200) || vip){
+            desconto = precoCheio * 0.05
+            precoFinal = precoCheio - desconto
+        }
+        
+        if((quantidadeProd > 5 && precoFinal > 200) || vip){
+            quantidadePontos += 50
+        }
+        if(precoFinal > 500 && quantidadeProd > 10){
+            quantidadePontos += 100
+        }
+
+
+
+        out_msg.innerHTML = `O preco vai ser de: ${precoCheio.toFixed(2)}<br>
+        Quantidade de pontos acumulados: ${quantidadePontos}`
+        
+
+    }
+
+
+
+
+</script>
