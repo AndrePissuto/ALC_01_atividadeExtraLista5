@@ -27,16 +27,16 @@
 
         console.log(vip)
 
-        if(quantidadeProd >= 10 && precoCheio >= 1000 && vip){
-            desconto = precoCheio * 0.15
+        if(quantidadeProd > 10 && precoCheio > 1000 && vip){
+            desconto += precoCheio * 0.15
             precoFinal = precoCheio - desconto
         }
-        if(quantidadeProd >= 10 && (precoCheio > 500 || vip )){
-            desconto = precoCheio * 0.10
+        if((quantidadeProd > 10 && precoCheio > 500) || vip ){
+            desconto += precoCheio * 0.10
             precoFinal = precoCheio - desconto
         }
         if((quantidadeProd >= 6 && quantidadeProd <= 10 && precoCheio > 200) || vip){
-            desconto = precoCheio * 0.05
+            desconto += precoCheio * 0.05
             precoFinal = precoCheio - desconto
         }
         
@@ -50,7 +50,10 @@
 
 
         out_msg.innerHTML = `O preco vai ser de: ${precoCheio.toFixed(2)}<br>
-        Quantidade de pontos acumulados: ${quantidadePontos}`
+        Quantidade de pontos acumulados: ${quantidadePontos}<br>
+        Preco final: ${precoFinal.toFixed(2)}<br>
+        Valor desconto: ${desconto.toFixed(2)}<br>
+        porcentagem desconto ${100 - precoFinal*100/precoCheio}%`
         
 
     }
